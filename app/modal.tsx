@@ -1,26 +1,31 @@
 import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, useColorScheme as useRNColorScheme } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Colors } from '@/constants/theme';
 
 export default function ModalScreen() {
+  const colorScheme = useRNColorScheme() ?? 'light';
+  const styles = getStyles(colorScheme);
+
   return (
     <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
+      <ThemedText type="title" style={{ color: Colors[colorScheme].text }}>This is a modal</ThemedText>
       <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
+        <ThemedText type="link" style={{ color: Colors[colorScheme].tint }}>Go to home screen</ThemedText>
       </Link>
     </ThemedView>
   );
 }
 
-const styles = StyleSheet.create({
+const getStyles = (colorScheme: 'light' | 'dark') => StyleSheet.create({
   container: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+    backgroundColor: Colors[colorScheme].background,
   },
   link: {
     marginTop: 15,
